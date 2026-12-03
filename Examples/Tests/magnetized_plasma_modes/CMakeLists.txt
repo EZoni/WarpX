@@ -51,6 +51,18 @@ add_warpx_test(
     OFF  # dependency
 )
 
+if(WarpX_EB)
+    add_warpx_test(
+        test_3d_ohm_solver_cylinder_normal_modes_picmi  # name
+        3  # dims
+        2  # nprocs
+        "inputs_test_3d_cylinder_normal_modes_picmi.py"  # inputs
+        "analysis_cylinder_normal_modes.py"  # analysis
+        "analysis_default_regression.py --path diags/diag1000970"  # checksum
+        OFF  # dependency
+    )
+endif()
+
 add_warpx_test(
     test_rz_ohm_solver_em_modes_picmi  # name
     RZ  # dims
