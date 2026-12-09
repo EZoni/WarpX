@@ -9,6 +9,7 @@
 #include "SemiImplicitDarwin.H"
 
 #include "BoundaryConditions/WarpX_PEC.H"
+#include "EmbeddedBoundary/Enabled.H"
 #include "Fields.H"
 #include "Python/callbacks.H"
 #include "Utils/Parser/ParserUtils.H"
@@ -59,6 +60,14 @@ void SemiImplicitDarwin::Define ( WarpX*  a_WarpX, bool from_restart)
                 (fbl[idim] == FieldBoundaryType::PEC) || (fbh[idim] == FieldBoundaryType::PEC);
         }
     }
+    // The wall treatment assumes that the conductor is at the domain
+    // boundary, and has not been combined with the masking of the field
+    // equations at an embedded boundary.
+    WARPX_ALWAYS_ASSERT_WITH_MESSAGE(
+        !(EB::enabled() && m_has_pec),
+        "The semi-implicit Darwin solver does not support embedded boundaries "
+        "together with PEC field boundaries. Use periodic field boundaries with "
+        "an embedded boundary.");
     if (m_has_pec) {
         // Orbit cropping at PEC walls is applied to the current deposition
         // only, not to the mass matrices deposition, so the two would be
